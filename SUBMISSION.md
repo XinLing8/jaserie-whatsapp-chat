@@ -69,7 +69,7 @@ The following tests were completed:
 | Default message customisation | Passed |
 | Mobile responsiveness | Passed |
 
-I also used Chrome's mobile device emulation to inspect the button layout at mobile screen dimensions.
+I also used Microsoft Edge's mobile device emulation to inspect the button layout at mobile screen dimensions.
 
 ## 5. AI: tools and skills I used?
 
