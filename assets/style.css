@@ -1,10 +1,47 @@
 
-/* Floating WhatsApp button */
-.jaserie-whatsapp-button {
+/* Floating WhatsApp widget (help bubble + button) */
+.jaserie-whatsapp {
     position: fixed;
-    bottom: 25px;
+    bottom: calc(25px + env(safe-area-inset-bottom, 0px));
     z-index: 99999;
 
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: calc(100vw - 50px);
+
+    font-family: Arial, sans-serif;
+
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Elements hidden by office hours or a closed bubble must stay hidden. */
+.jaserie-whatsapp[hidden],
+.jaserie-whatsapp-bubble[hidden] {
+    display: none !important;
+}
+
+/* Widget positioning */
+.jaserie-whatsapp-right {
+    right: 25px;
+    align-items: flex-end;
+}
+
+.jaserie-whatsapp-left {
+    left: 25px;
+    align-items: flex-start;
+}
+
+/* Faded out while it would cover Add to cart or other important controls.
+   Only opacity and visibility change, so the widget's position stays measurable. */
+.jaserie-whatsapp.jaserie-whatsapp-obstructing {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* WhatsApp button */
+.jaserie-whatsapp-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -25,15 +62,6 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Button positioning */
-.jaserie-whatsapp-right {
-    right: 25px;
-}
-
-.jaserie-whatsapp-left {
-    left: 25px;
-}
-
 /* WhatsApp icon */
 .jaserie-whatsapp-icon {
     display: flex;
@@ -51,25 +79,132 @@
 }
 
 /* Keyboard accessibility */
-.jaserie-whatsapp-button:focus-visible {
+.jaserie-whatsapp-button:focus-visible,
+.jaserie-whatsapp-bubble-text:focus-visible,
+.jaserie-whatsapp-bubble-close:focus-visible {
     outline: 3px solid #222222;
     outline-offset: 4px;
 }
 
-/* Mobile responsiveness */
+/* Help bubble */
+.jaserie-whatsapp-bubble {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    max-width: 260px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #1f2933;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.jaserie-whatsapp-bubble-text {
+    flex: 1;
+    color: #1f2933;
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.jaserie-whatsapp-bubble-text:hover {
+    color: #1f2933;
+    text-decoration: underline;
+}
+
+.jaserie-whatsapp-bubble-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+    min-width: 0;
+    min-height: 0;
+    margin: -4px -4px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+    box-shadow: none;
+    color: #4b5563;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.jaserie-whatsapp-bubble-close:hover {
+    background: #f1f1f1;
+    color: #1f2933;
+}
+
+/* Mobile responsiveness: icon-only round button with a larger tap target */
 @media screen and (max-width: 600px) {
-    .jaserie-whatsapp-button {
-        bottom: 18px;
-        max-width: calc(100vw - 36px);
-        padding: 12px 17px;
-        font-size: 14px;
+    .jaserie-whatsapp {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 32px);
     }
 
     .jaserie-whatsapp-right {
-        right: 18px;
+        right: 16px;
     }
 
     .jaserie-whatsapp-left {
-        left: 18px;
+        left: 16px;
+    }
+
+    .jaserie-whatsapp-button {
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .jaserie-whatsapp-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Keep the text for screen readers but hide it visually. */
+    .jaserie-whatsapp-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .jaserie-whatsapp-bubble {
+        max-width: 220px;
+    }
+
+    .jaserie-whatsapp-bubble-close {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+    .jaserie-whatsapp,
+    .jaserie-whatsapp-button {
+        transition: none;
+    }
+
+    .jaserie-whatsapp-button:hover {
+        transform: none;
     }
 }
